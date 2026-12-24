@@ -1,3 +1,1 @@
-import { redirect } from "next/navigation";
-
-export default () => redirect("/home");
+export { default } from "./home/page";

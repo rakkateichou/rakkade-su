@@ -1,46 +1,46 @@
 "use client";
 
-import {
-  Float,
-  OrbitControls,
-  PerspectiveCamera,
-  useGLTF,
-  useProgress,
-} from "@react-three/drei";
-import { Canvas } from "@react-three/fiber";
-import { Suspense, useState } from "react";
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import { useCallback, useEffect, useState } from "react";
+import poster from "../_assets/sakura-poster.webp";
 
-function Scene() {
-  const gltf = useGLTF("/sakura.gltf");
+const TreeScene = dynamic(() => import("./tree-scene"), { ssr: false });
 
-  return (
-    <Suspense fallback={null}>
-      <primitive object={gltf.scene} />
-    </Suspense>
-  );
-}
-
+/** Shows a still of the tree at once, then swaps in the 3D one when it's ready. */
 export default function Tree() {
-  const [classNameAnim, setClassNameAnim] = useState("");
+  const [load, setLoad] = useState(false);
+  const [ready, setReady] = useState(false);
+  const handleReady = useCallback(() => setReady(true), []);
 
-  useProgress((state) => {
-    if (classNameAnim === "slide-in-right") return;
-    if (state.loaded === 7) {
-      setClassNameAnim("slide-in-right");
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    if ("requestIdleCallback" in window) {
+      const id = requestIdleCallback(() => setLoad(true), { timeout: 1500 });
+      return () => cancelIdleCallback(id);
     }
-  });
+    const id = setTimeout(() => setLoad(true), 200);
+    return () => clearTimeout(id);
+  }, []);
+
   return (
-    <div
-      className={`flex-grow max-w-[10rem] sm:max-w-[35rem] ${classNameAnim}`}
-    >
-      <Canvas shadows>
-        <ambientLight intensity={1.15} />
-        <PerspectiveCamera makeDefault position={[-25, 35, 60]} />
-        <OrbitControls enablePan={false} minDistance={67} maxDistance={67} />
-        <Float rotationIntensity={0.6} speed={3}>
-          <Scene />
-        </Float>
-      </Canvas>
+    <div className="relative max-w-[10rem] flex-grow sm:max-w-[35rem]">
+      <Image
+        src={poster}
+        alt="A blocky cherry blossom tree on a floating island"
+        fill
+        priority
+        unoptimized
+        className={`object-cover transition-opacity duration-500 ${ready ? "opacity-0" : ""}`}
+      />
+      {load && (
+        <div
+          className={`absolute inset-0 transition-opacity duration-500 ${ready ? "" : "opacity-0"}`}
+        >
+          <TreeScene onReady={handleReady} />
+        </div>
+      )}
     </div>
   );
 }
