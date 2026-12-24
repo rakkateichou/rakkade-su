@@ -32,7 +32,9 @@ export default function Home() {
               This is my personal website with projects I am working on and some
               other stuff.
             </p>
-            <p>Currently a student @ UWA</p>
+            <p className="text-left">
+              Computer Science & Data Science graduate, UWA
+            </p>
           </article>
         </section>
         <div className="mt-5 flex flex-col sm:mt-10">
@@ -109,7 +111,7 @@ export default function Home() {
                 alt="linkedin"
               />
               <a
-                href="https://linkedin.com/in/ruslan-veselov/v"
+                href="https://linkedin.com/in/ruslan-veselov"
                 className="ml-3 text-xl transition-colors hover:text-sakura-3"
               >
                 @ruslan-veselov
