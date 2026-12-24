@@ -12,8 +12,8 @@ export default function Menu() {
   const pathname = usePathname();
 
   return (
-    <nav className="m-auto w-full max-w-96 sm:max-w-[30rem]">
-      <div className="border-sakura-1 flex justify-around border-b px-6">
+    <nav className="px-6">
+      <div className="border-sakura-1 m-auto flex max-w-96 justify-around border-b px-6 sm:max-w-[30rem]">
         {routes.map(({ name, path, aliases }) => {
           const active = aliases.includes(pathname);
 

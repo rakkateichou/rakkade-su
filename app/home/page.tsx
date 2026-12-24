@@ -4,8 +4,8 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <main className="mx-auto mt-6 flex flex-row items-center justify-center pb-8 sm:mt-10 sm:pb-8">
-      <div className="slide-in-left max-w-[88vw] sm:max-w-[320px]">
+    <main className="relative mx-auto mt-6 flex flex-row items-center justify-center px-6 pb-8 sm:mt-10">
+      <div className="slide-in-left w-full sm:w-[320px] sm:shrink-0">
         <div className="flex justify-between text-[42px] text-white">
           <b>Ruslan Veselov</b>
         </div>
@@ -120,7 +120,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="absolute right-[2rem] top-[27rem] flex h-[13rem] w-[10rem] justify-center sm:static sm:h-[30rem] sm:w-[30rem]">
+      <div className="absolute bottom-[16.25rem] right-6 flex aspect-[10/13] w-[min(10rem,50vw_-_3.5rem)] justify-center sm:static sm:max-h-[30rem] sm:w-[30rem] sm:min-w-0">
         <Tree />
       </div>
     </main>

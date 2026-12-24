@@ -156,7 +156,7 @@ function Section({
 
 export default function Works() {
   return (
-    <main className="fade-in m-auto flex max-w-5xl flex-col gap-10 px-4 pt-8 pb-12 sm:px-6">
+    <main className="fade-in m-auto flex max-w-5xl flex-col gap-10 px-6 pt-8 pb-12">
       <Section title="Recent" projects={recent} />
       <Section title="Earlier" projects={earlier} />
     </main>
