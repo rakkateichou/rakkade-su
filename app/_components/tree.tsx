@@ -40,7 +40,8 @@ export default function Tree() {
   }, []);
 
   return (
-    <div className="relative h-full w-full overflow-hidden">
+    // The fade starts with the text, so a picture that arrives late eases in.
+    <div className="relative h-full w-full animate-[fade-in_0.4s_ease-in-out] overflow-hidden">
       {/* Stays put until the 3D tree has faded in on top of it. The widths are
           spelled out because Next.js reports every AVIF as 100px wide. */}
       <img
@@ -51,6 +52,7 @@ export default function Tree() {
         height={1200}
         alt="A blocky cherry blossom tree on a floating island"
         fetchPriority="high"
+        decoding="sync"
         className={`absolute left-1/2 h-full w-auto max-w-none -translate-x-1/2 ${ready ? "opacity-0 transition-opacity delay-500 duration-0" : ""}`}
       />
       {load && (
