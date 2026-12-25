@@ -1,18 +1,20 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-/** The frame shared by the data science pages. */
+/** The frame shared by all the project pages. */
 export default function Article({
   title,
   lede,
   made,
-  stats,
+  links = [],
+  stats = [],
   children,
 }: {
   title: string;
   lede: string;
   made: string;
-  stats: Array<{ value: string; label: string }>;
+  links?: Array<{ label: string; href: string }>;
+  stats?: Array<{ value: string; label: string }>;
   children: ReactNode;
 }) {
   return (
@@ -31,19 +33,35 @@ export default function Article({
           {lede}
         </p>
         <p className="mt-2 text-sm text-white/70">{made}</p>
+        {links.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-2 text-sm">
+            {links.map(({ label, href }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  className="block bg-white/10 px-3 py-1.5 transition-colors hover:bg-white/20"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </header>
-      <dl className="grid grid-cols-3 gap-4 sm:gap-8">
-        {stats.map(({ value, label }) => (
-          <div key={label} className="flex flex-col-reverse justify-end">
-            <dt className="text-xs leading-snug text-white/80 sm:text-sm">
-              {label}
-            </dt>
-            <dd className="font-pixel text-sakura-2 text-4xl leading-none sm:text-6xl sm:leading-none">
-              {value}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      {stats.length > 0 && (
+        <dl className="grid grid-cols-3 gap-4 sm:gap-8">
+          {stats.map(({ value, label }) => (
+            <div key={label} className="flex flex-col-reverse justify-end">
+              <dt className="text-xs leading-snug text-white/80 sm:text-sm">
+                {label}
+              </dt>
+              <dd className="font-pixel text-sakura-2 text-4xl leading-none sm:text-6xl sm:leading-none">
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {children}
     </main>
   );
@@ -51,7 +69,7 @@ export default function Article({
 
 type Table = { head: Array<string>; rows: Array<Array<string | number>> };
 
-/** A chart in a panel, with its numbers available as a table underneath. */
+/** A picture, demo or chart in a panel. Charts add their numbers as a table. */
 export function Figure({
   title,
   note,
@@ -60,7 +78,7 @@ export function Figure({
 }: {
   title: string;
   note: string;
-  table: Table;
+  table?: Table;
   children: ReactNode;
 }) {
   return (
@@ -74,35 +92,37 @@ export function Figure({
         </p>
       </figcaption>
       {children}
-      <details className="text-sm">
-        <summary className="w-fit cursor-pointer py-1 text-white/60 transition-colors hover:text-white">
-          Show the numbers
-        </summary>
-        <div className="mt-2 max-h-80 overflow-auto">
-          <table className="w-full text-left tabular-nums">
-            <thead className="bg-ink sticky top-0">
-              <tr>
-                {table.head.map((cell) => (
-                  <th key={cell} className="py-1 pr-4 font-medium">
-                    {cell}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="text-white/75">
-              {table.rows.map((row, i) => (
-                <tr key={i} className="border-t border-white/10">
-                  {row.map((cell, k) => (
-                    <td key={k} className="py-1 pr-4 whitespace-nowrap">
+      {table && (
+        <details className="text-sm">
+          <summary className="w-fit cursor-pointer py-1 text-white/60 transition-colors hover:text-white">
+            Show the numbers
+          </summary>
+          <div className="mt-2 max-h-80 overflow-auto">
+            <table className="w-full text-left tabular-nums">
+              <thead className="bg-ink sticky top-0">
+                <tr>
+                  {table.head.map((cell) => (
+                    <th key={cell} className="py-1 pr-4 font-medium">
                       {cell}
-                    </td>
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </details>
+              </thead>
+              <tbody className="text-white/75">
+                {table.rows.map((row, i) => (
+                  <tr key={i} className="border-t border-white/10">
+                    {row.map((cell, k) => (
+                      <td key={k} className="py-1 pr-4 whitespace-nowrap">
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      )}
     </figure>
   );
 }

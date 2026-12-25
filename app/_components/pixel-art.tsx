@@ -9,7 +9,7 @@ const palette: Record<string, string> = {
 };
 
 /** Small pictures drawn one character per pixel. A dot is an empty pixel. */
-const art = {
+export const art = {
   qore: `
 ...kkkkkk...
 ..kkkkkkkk..

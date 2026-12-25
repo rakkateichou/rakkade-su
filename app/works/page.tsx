@@ -15,8 +15,6 @@ export const metadata: Metadata = {
   description: "Projects by Ruslan Veselov.",
 };
 
-const github = "https://github.com/rakkateichou";
-
 const recent: Array<Project> = [
   {
     name: "Qore Systems",
@@ -24,7 +22,7 @@ const recent: Array<Project> = [
       "AI, automation and custom software for small and medium-sized businesses.",
     tags: ["Co-founder", "AI"],
     art: "qore",
-    link: "https://qoresystems.com.au",
+    link: "/works/qore-systems",
   },
   {
     name: "JellyWatchParty",
@@ -32,7 +30,7 @@ const recent: Array<Project> = [
       "Watch parties for Jellyfin. My fork adds account-free invites, docked chat and shared cursors.",
     tags: ["Fork", "JavaScript", "C#", "Rust"],
     art: "party",
-    link: `${github}/JellyWatchParty`,
+    link: "/works/jellywatchparty",
   },
   {
     name: "subsonicbot",
@@ -40,7 +38,7 @@ const recent: Array<Project> = [
       "A Telegram bot that shares what you're playing on a Subsonic or Navidrome server.",
     tags: ["Python", "Docker"],
     art: "note",
-    link: `${github}/subsonicbot`,
+    link: "/works/subsonicbot",
   },
   {
     name: "GameNative",
@@ -48,7 +46,7 @@ const recent: Array<Project> = [
       "PC gaming on Android. I fixed typing in Cyrillic, CJK and accented letters.",
     tags: ["Contributor", "Kotlin"],
     art: "gamepad",
-    link: "https://github.com/utkarshdalal/GameNative",
+    link: "/works/gamenative",
   },
   {
     name: "Glance",
@@ -56,7 +54,7 @@ const recent: Array<Project> = [
       "A self-hosted dashboard. My fork keeps its widgets in sync across devices in real time.",
     tags: ["Fork", "Go", "JavaScript"],
     art: "dashboard",
-    link: `${github}/glance`,
+    link: "/works/glance",
   },
   {
     name: "Gowo.io+",
@@ -64,7 +62,7 @@ const recent: Array<Project> = [
       "A userscript for Gowo.io watch rooms with saved chat, emotes and shared cursors.",
     tags: ["JavaScript"],
     art: "chat",
-    link: `${github}/gowo.io-plus`,
+    link: "/works/gowo",
   },
 ];
 
@@ -109,42 +107,42 @@ const earlier: Array<Project> = [
       "Manage your daily little to-dos with a fancy indicator and notifications.",
     tags: ["Flutter"],
     art: "calendar",
-    link: `${github}/daily-planner`,
+    link: "/works/daily-planner",
   },
   {
     name: "The Guardian Reader",
     description: "The most recent news from The Guardian in an Android app.",
     tags: ["Android", "Kotlin"],
     art: "newspaper",
-    link: `${github}/TheGuardianReader`,
+    link: "/works/guardian-reader",
   },
   {
     name: "MuEmitter",
     description: "Listen to music with your friends.",
     tags: ["Android", "Kotlin"],
     art: "headphones",
-    link: `${github}/MuEmitter`,
+    link: "/works/muemitter",
   },
   {
     name: "Music Matcher",
     description: "A music app interface inspired by Tinder's swipeable cards.",
     tags: ["Flutter"],
     art: "cards",
-    link: `${github}/music-matcher`,
+    link: "/works/music-matcher",
   },
   {
     name: "Jenkins CI/CD",
     description: "A working CI/CD pipeline powered by Jenkins and AWS.",
     tags: ["DevOps"],
     art: "pipeline",
-    link: `${github}/devops-hello-world`,
+    link: "/works/jenkins",
   },
   {
     name: "This website",
     description: "One and the only.",
     tags: ["Next.js", "Three.js"],
     art: "sakura",
-    link: `${github}/rakkade-su`,
+    link: "/works/this-website",
   },
 ];
 
