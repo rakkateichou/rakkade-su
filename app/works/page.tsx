@@ -21,8 +21,8 @@ const recent: Array<Project> = [
   {
     name: "Qore Systems",
     description:
-      "My company. AI, automation and custom software for small and medium-sized businesses.",
-    tags: ["Founder", "AI"],
+      "AI, automation and custom software for small and medium-sized businesses.",
+    tags: ["Co-founder", "AI"],
     art: "qore",
     link: "https://qoresystems.com.au",
   },
