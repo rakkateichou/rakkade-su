@@ -169,7 +169,7 @@ export default function PixelArt({ name }: { name: ArtName }) {
     <svg
       viewBox={`0 0 ${width} ${rows.length}`}
       shapeRendering="crispEdges"
-      className="h-20 w-auto transition-transform duration-200 group-hover:-translate-y-1"
+      className="h-12 w-auto transition-transform duration-200 group-hover:-translate-y-1 sm:h-20"
       aria-hidden="true"
     >
       {Object.entries(paths).map(([color, d]) => (

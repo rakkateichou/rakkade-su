@@ -22,11 +22,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className}>
-        <div className="sticky -top-[1px] z-50 bg-gray pt-6">
+      <body
+        className={`${inter.className} max-sm:flex max-sm:min-h-svh max-sm:flex-col`}
+      >
+        <div className="bg-gray sticky -top-[1px] z-50 pt-3 sm:pt-6">
           <Menu />
         </div>
-        <div className="m-auto">{children}</div>
+        <div className="m-auto w-full max-sm:flex max-sm:flex-grow max-sm:flex-col">
+          {children}
+        </div>
       </body>
     </html>
   );

@@ -2,14 +2,38 @@ import Link from "next/link";
 import Tree from "../_components/tree";
 import Image from "next/image";
 
+const areas = [
+  {
+    name: "Frontend",
+    icon: "react",
+    className: "transition-transform hover:rotate-180",
+  },
+  { name: "Data science", icon: "data-science" },
+  { name: "Mobile dev", icon: "mobile" },
+];
+
+const contacts = [
+  { name: "rv@rkde.su", icon: "mail", href: "mailto:rv@rkde.su" },
+  { name: "@rakkatei", icon: "telegram", href: "https://t.me/rakkatei" },
+  {
+    name: "@ruslan-veselov",
+    icon: "linkedin",
+    href: "https://linkedin.com/in/ruslan-veselov",
+  },
+];
+
+/**
+ * On phones the sections share out any spare height, so the page fills the
+ * screen without scrolling. From `sm` up the tree gets a column of its own.
+ */
 export default function Home() {
   return (
-    <main className="relative mx-auto mt-6 flex flex-row items-center justify-center px-6 pb-8 sm:mt-10">
-      <div className="slide-in-left w-full sm:w-[320px] sm:shrink-0">
-        <div className="flex justify-between text-[42px] text-white">
-          <b>Ruslan Veselov</b>
-        </div>
-        <div className="group -mt-2 flex items-center gap-2 sm:mt-1">
+    <main className="mx-auto grid w-full flex-grow grid-cols-[1fr_auto] content-between gap-y-4 px-6 pt-3 pb-4 max-sm:max-h-[44rem] sm:mt-10 sm:grid-cols-[320px_minmax(0,30rem)] sm:justify-center sm:gap-y-10 sm:pt-0 sm:pb-8">
+      <div className="slide-in-left col-span-2 sm:col-span-1">
+        <h1 className="text-[min(2.625rem,11vw)] leading-tight font-bold whitespace-nowrap sm:leading-normal">
+          Ruslan Veselov
+        </h1>
+        <div className="group flex items-center gap-2 sm:mt-1">
           <Image
             src="/images/github.svg"
             width={20}
@@ -19,110 +43,67 @@ export default function Home() {
           />
           <Link
             href="https://github.com/rakkateichou"
-            className="text-[20px] text-white text-opacity-60 underline decoration-dashed transition-opacity group-hover:text-opacity-100"
+            className="text-lg underline decoration-dashed sm:text-xl"
           >
             @rakkateichou
           </Link>
         </div>
-        <section className="mt-4 sm:mt-5">
-          <article className="text-justify text-xl leading-relaxed sm:leading-normal">
-            <p>Hello,</p>
-            <br />
-            <p>
-              This is my personal website with projects I am working on and some
-              other stuff.
-            </p>
-            <p className="text-left">
-              Computer Science & Data Science graduate, UWA
-            </p>
-          </article>
-        </section>
-        <div className="mt-5 flex flex-col sm:mt-10">
-          <div className="flex-grow text-xl sm:self-center">
-            <b>Areas of interest</b>
-          </div>
-          <div className="mt-3 flex flex-col justify-between gap-3 sm:mt-6 sm:flex-row sm:gap-0">
-            <div className="flex flex-row items-center gap-2 sm:flex-col">
-              <Image
-                src="/images/react.svg"
-                width={48}
-                height={48}
-                className="transition-transform hover:rotate-180"
-                alt="react"
-              />
-              <span className="text-xl sm:text-lg">Frontend</span>
-            </div>
-            <div className="flex flex-row items-center gap-2 sm:flex-col">
-              <Image
-                src="/images/data-science.svg"
-                width={48}
-                height={48}
-                alt="data science"
-              />
-              <span className="text-xl sm:text-lg">Data science</span>
-            </div>
-            <div className="flex flex-row items-center gap-2 sm:flex-col">
-              <Image src="/images/mobile.svg" width={48} height={48} alt="mobile" />
-              <span className="text-xl sm:text-lg">Mobile dev</span>
-            </div>
-          </div>
-        </div>
-        <div className="mt-5 sm:mt-10">
-          <div className="text-xl">
-            <b>Contact me</b>
-          </div>
-          <div className="mt-3 flex flex-col gap-3 sm:mt-5">
-            <div className="flex items-center">
-              <Image
-                src="/images/mail.svg"
-                width={48}
-                height={48}
-                className="sm:h-[32px] sm:w-[32px]"
-                alt="mail"
-              />
-              <a
-                href="mailto:rv@rkde.su"
-                className="ml-3 text-xl transition-colors hover:text-sakura-3"
-              >
-                rv@rkde.su
-              </a>
-            </div>
-            <div className="flex items-center">
-              <Image
-                src="/images/telegram.svg"
-                width={48}
-                height={48}
-                className="sm:h-[32px] sm:w-[32px]"
-                alt="telegram"
-              />
-              <a
-                href="https://t.me/rakkatei"
-                className="ml-3 text-xl transition-colors hover:text-sakura-3"
-              >
-                @rakkatei
-              </a>
-            </div>
-            <div className="flex items-center">
-              <Image
-                src="/images/linkedin.svg"
-                width={48}
-                height={48}
-                className="sm:h-[32px] sm:w-[32px]"
-                alt="linkedin"
-              />
-              <a
-                href="https://linkedin.com/in/ruslan-veselov"
-                className="ml-3 text-xl transition-colors hover:text-sakura-3"
-              >
-                @ruslan-veselov
-              </a>
-            </div>
-          </div>
-        </div>
+        <article className="mt-3 leading-snug max-sm:text-balance sm:mt-5 sm:text-justify sm:text-xl sm:leading-normal">
+          <p className="mb-2 sm:mb-[1.5em]">Hello,</p>
+          <p>
+            This is my personal website with projects I am working on and some
+            other stuff.
+          </p>
+          <p className="mt-2 text-left sm:mt-0">
+            Computer Science & Data Science graduate, UWA
+          </p>
+        </article>
       </div>
-      <div className="absolute bottom-[16.25rem] right-6 flex aspect-[10/13] w-[min(10rem,50vw_-_3.5rem)] justify-center sm:static sm:max-h-[30rem] sm:w-[30rem] sm:min-w-0">
+      <section className="slide-in-left flex flex-col self-center sm:self-auto">
+        <h2 className="text-xl font-bold sm:self-center">Areas of interest</h2>
+        <ul className="mt-2 flex flex-col justify-between gap-2 sm:mt-6 sm:flex-row sm:gap-0">
+          {areas.map(({ name, icon, className = "" }) => (
+            <li
+              key={name}
+              className="flex flex-row items-center gap-2 sm:flex-col"
+            >
+              <Image
+                src={`/images/${icon}.svg`}
+                width={48}
+                height={48}
+                className={`h-9 w-9 sm:h-12 sm:w-12 ${className}`}
+                alt=""
+              />
+              <span className="sm:text-lg">{name}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <div className="flex aspect-[10/13] w-[min(10rem,100vw_-_13.5rem)] justify-center self-center max-sm:-my-7 sm:col-start-2 sm:row-span-3 sm:row-start-1 sm:max-h-[30rem] sm:w-full">
         <Tree />
       </div>
+      <section className="slide-in-left col-span-2 sm:col-span-1">
+        <h2 className="text-xl font-bold">Contact me</h2>
+        <ul className="mt-1 flex flex-col sm:mt-4 sm:gap-1">
+          {contacts.map(({ name, icon, href }) => (
+            <li key={name}>
+              <a
+                href={href}
+                className="hover:text-sakura-3 flex w-fit items-center gap-3 py-1 transition-colors sm:text-xl"
+              >
+                <Image
+                  src={`/images/${icon}.svg`}
+                  width={32}
+                  height={32}
+                  className="h-7 w-7 sm:h-8 sm:w-8"
+                  alt=""
+                />
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }
