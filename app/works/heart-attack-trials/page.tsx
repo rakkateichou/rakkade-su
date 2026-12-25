@@ -43,7 +43,7 @@ const range = (values: Array<number>) =>
 export default function HeartAttackTrials() {
   return (
     <Article
-      title="22 trials, one answer"
+      title="Heart attack trials"
       lede="Do beta blockers help people survive after a heart attack? 22 trials tested it, and most were too small to say. I used a Bayesian model that lets the trials learn from each other."
       made="R and JAGS. University project, 2025."
       stats={[
