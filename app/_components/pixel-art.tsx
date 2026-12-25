@@ -147,6 +147,59 @@ kkk..........`,
 ..ggggggggg..
 ...sssssss...
 .....sss.....`,
+  plane: `
+......k......
+.....kwk.....
+.....kwk.....
+.....kwk.....
+...kkkwkkk...
+.kkwwwwwwwkk.
+kwwwkkwkkwwwk
+kkkk.kwk.kkkk
+.....kwk.....
+....kkwkk....
+...krrwrrk...
+...kkkkkkk...`,
+  factory: `
+...ss...ss...
+..ssss.ssss..
+...ss...ss...
+.............
+..kkkk.kkkk..
+..krrk.krrk..
+..kwwk.kwwk..
+..krrk.krrk..
+.kkwwkkkwwkk.
+.kwwwwwwwwwk.
+.kwlwlwlwlwk.
+.kwwwwwwwwwk.
+.kkkkkkkkkkk.`,
+  medal: `
+rrr.....rrr
+.rrr...rrr.
+..rrr.rrr..
+...rrrrr...
+...kkkkk...
+..klllllk..
+.kllwwlllk.
+.klllwlllk.
+.klllwlllk.
+.kllwwwllk.
+..klllllk..
+...kkkkk...`,
+  heart: `
+..kkk...kkk..
+.krrrk.krrrk.
+krrrrrkrrrrrk
+krrrrwrrrrrrk
+krrrrwrrrrrrk
+kwwwwrwrwwwwk
+.krrrrwwrrrk.
+..krrrwrrrk..
+...krrrrrk...
+....krrrk....
+.....krk.....
+......k......`,
   mail: `
 kkkkkkkkkkkkk
 kkwwwwwwwwwkk

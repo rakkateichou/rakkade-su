@@ -22,7 +22,8 @@ export default function Menu() {
         </Link>
         <nav className="flex gap-6">
           {routes.map(({ name, path, aliases }) => {
-            const active = aliases.includes(pathname);
+            const active =
+              aliases.includes(pathname) || pathname.startsWith(`${path}/`);
 
             return (
               <Link
