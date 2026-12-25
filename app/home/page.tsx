@@ -1,109 +1,98 @@
-import Link from "next/link";
+import BlockName from "../_components/block-name";
+import PixelArt, { type ArtName } from "../_components/pixel-art";
 import Tree from "../_components/tree";
-import Image from "next/image";
 
-const areas = [
-  {
-    name: "Frontend",
-    icon: "react",
-    className: "transition-transform hover:rotate-180",
-  },
-  { name: "Data science", icon: "data-science" },
-  { name: "Mobile dev", icon: "mobile" },
+const areas: Array<{ name: string; art: ArtName }> = [
+  { name: "Frontend", art: "window" },
+  { name: "Data science", art: "chart" },
+  { name: "Mobile dev", art: "phone" },
 ];
 
-const contacts = [
-  { name: "rv@rkde.su", icon: "mail", href: "mailto:rv@rkde.su" },
-  { name: "@rakkatei", icon: "telegram", href: "https://t.me/rakkatei" },
+const contacts: Array<{ name: string; art: ArtName; href: string }> = [
+  { name: "rv@rkde.su", art: "mail", href: "mailto:rv@rkde.su" },
+  {
+    name: "@rakkateichou",
+    art: "github",
+    href: "https://github.com/rakkateichou",
+  },
+  { name: "@rakkatei", art: "telegram", href: "https://t.me/rakkatei" },
   {
     name: "@ruslan-veselov",
-    icon: "linkedin",
+    art: "linkedin",
     href: "https://linkedin.com/in/ruslan-veselov",
   },
 ];
 
 /**
- * On phones the sections share out any spare height, so the page fills the
- * screen without scrolling. From `sm` up the tree gets a column of its own.
+ * One screen: the text, the tree and the contacts share the visible height.
+ * On phones the tree is a faded backdrop that stands behind the hills.
  */
 export default function Home() {
   return (
-    <main className="mx-auto grid w-full flex-grow grid-cols-[1fr_auto] content-between gap-y-4 px-6 pt-3 pb-4 max-sm:max-h-[44rem] sm:mt-10 sm:grid-cols-[320px_minmax(0,30rem)] sm:justify-center sm:gap-y-10 sm:pt-0 sm:pb-8">
-      <div className="slide-in-left col-span-2 sm:col-span-1">
-        <h1 className="text-[min(2.625rem,11vw)] leading-tight font-bold whitespace-nowrap sm:leading-normal">
-          Ruslan Veselov
-        </h1>
-        <div className="group flex items-center gap-2 sm:mt-1">
-          <Image
-            src="/images/github.svg"
-            width={20}
-            height={20}
-            className="opacity-60 transition-opacity group-hover:opacity-100"
-            alt="github"
+    <main className="relative isolate flex flex-grow flex-col overflow-hidden">
+      <div className="mx-auto grid w-full max-w-7xl flex-grow grid-rows-[1fr_auto] px-6 md:grid-cols-2 md:grid-rows-[1fr_auto_auto_1fr]">
+        <div className="relative z-10 pt-[calc(0.5rem+2.5svh)] md:row-start-2 md:pt-0">
+          <BlockName
+            words={["Ruslan", "Veselov"]}
+            className="text-[min(14vw,9svh)] md:text-[min(7.6vw,13svh,6.5rem)]"
           />
-          <Link
-            href="https://github.com/rakkateichou"
-            className="text-lg underline decoration-dashed sm:text-xl"
-          >
-            @rakkateichou
-          </Link>
+          <div className="mt-5 max-w-md text-[clamp(0.85rem,(100vw_-_3rem)/23.8,1rem)] leading-snug md:mt-6 md:text-lg xl:max-w-lg xl:text-xl">
+            <p>
+              Hello, this is my personal website with projects I am working on
+              and some other stuff.
+            </p>
+            <p className="mt-2 text-balance">
+              Computer Science &{" "}
+              <span className="whitespace-nowrap">Data Science</span> graduate,
+              UWA
+            </p>
+          </div>
         </div>
-        <article className="mt-3 leading-snug max-sm:text-balance sm:mt-5 sm:text-justify sm:text-xl sm:leading-normal">
-          <p className="mb-2 sm:mb-[1.5em]">Hello,</p>
-          <p>
-            This is my personal website with projects I am working on and some
-            other stuff.
-          </p>
-          <p className="mt-2 text-left sm:mt-0">
-            Computer Science & Data Science graduate, UWA
-          </p>
-        </article>
-      </div>
-      <section className="slide-in-left flex flex-col self-center sm:self-auto">
-        <h2 className="text-xl font-bold sm:self-center">Areas of interest</h2>
-        <ul className="mt-2 flex flex-col justify-between gap-2 sm:mt-6 sm:flex-row sm:gap-0">
-          {areas.map(({ name, icon, className = "" }) => (
-            <li
-              key={name}
-              className="flex flex-row items-center gap-2 sm:flex-col"
-            >
-              <Image
-                src={`/images/${icon}.svg`}
-                width={48}
-                height={48}
-                className={`h-9 w-9 sm:h-12 sm:w-12 ${className}`}
-                alt=""
-              />
-              <span className="sm:text-lg">{name}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <div className="flex aspect-[10/13] w-[min(10rem,100vw_-_13.5rem)] justify-center self-center max-sm:-my-7 sm:col-start-2 sm:row-span-3 sm:row-start-1 sm:max-h-[30rem] sm:w-full">
-        <Tree />
-      </div>
-      <section className="slide-in-left col-span-2 sm:col-span-1">
-        <h2 className="text-xl font-bold">Contact me</h2>
-        <ul className="mt-1 flex flex-col sm:mt-4 sm:gap-1">
-          {contacts.map(({ name, icon, href }) => (
-            <li key={name}>
-              <a
-                href={href}
-                className="hover:text-sakura-3 flex w-fit items-center gap-3 py-1 transition-colors sm:text-xl"
+        <div className="max-md:contents md:relative md:col-start-2 md:row-span-4 md:row-start-1">
+          <div className="tree-backdrop absolute md:top-0 md:-right-6 md:-bottom-22 md:-left-20 md:my-auto md:max-h-[88vw]">
+            <Tree />
+          </div>
+        </div>
+        <section className="relative z-10 pb-4 md:row-start-3 md:pt-6 md:pb-6">
+          <h2 className="font-pixel text-sakura-1 text-2xl leading-none">
+            Areas of interest
+          </h2>
+          <ul className="mt-2 flex flex-wrap justify-between gap-x-2 gap-y-2 text-[min(0.875rem,3.6vw)] sm:justify-start sm:gap-x-5 sm:text-base">
+            {areas.map(({ name, art }) => (
+              <li
+                key={name}
+                className="group flex items-center gap-1.5 sm:gap-2"
               >
-                <Image
-                  src={`/images/${icon}.svg`}
-                  width={32}
-                  height={32}
-                  className="h-7 w-7 sm:h-8 sm:w-8"
-                  alt=""
-                />
+                <PixelArt name={art} className="h-5" />
                 {name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+      <footer className="bg-ink relative">
+        <div className="hills absolute inset-x-0 bottom-full -z-10" />
+        <section className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-1 pb-3 md:pb-4">
+          <h2 className="font-pixel text-sakura-1 text-2xl leading-none">
+            Contact me
+          </h2>
+          <ul className="mt-2 grid grid-cols-[auto_auto] justify-between gap-x-3 gap-y-2 text-sm sm:text-base md:flex md:justify-start md:gap-x-8">
+            {contacts.map(({ name, art, href }) => (
+              <li key={name}>
+                <a
+                  href={href}
+                  className="group hover:text-sakura-2 flex items-center gap-2 transition-colors"
+                >
+                  <span className="bg-sakura-1 group-hover:bg-sakura-2 flex h-9 w-9 items-center justify-center transition-colors">
+                    <PixelArt name={art} className="h-5" />
+                  </span>
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </footer>
     </main>
   );
 }

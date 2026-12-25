@@ -2,30 +2,55 @@
 @config "../tailwind.config.ts";
 
 @layer utilities {
-    /* Hide scrollbar for Chrome, Safari and Opera */
-    .no-scrollbar::-webkit-scrollbar {
-        display: none;
-    }
-    /* Hide scrollbar for IE, Edge and Firefox */
-    .no-scrollbar {
-        -ms-overflow-style: none;  /* IE and Edge */
-        scrollbar-width: none;  /* Firefox */
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
   }
 }
 
 body {
   color: #fff;
-  background-color: #242424;
+  background-color: #15121b;
 }
 
-@keyframes slide-in-left {
-  0% {
-    transform: translateX(-20%) scale(0.9);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(0) scale(1);
-    opacity: 1;
+/* A dusk sky. The hills and stars are vector shapes, so nothing gets scaled up. */
+.sky {
+  background:
+    url("./_assets/stars.svg") top left / 880px 216px repeat-x,
+    linear-gradient(
+      to top,
+      #85495e,
+      #65395a 160px,
+      #442c4b 320px,
+      #2b2137 500px,
+      #1c1826 700px
+    );
+}
+
+.hills {
+  height: 88px;
+  background: url("./_assets/hills.svg") bottom center / 960px 88px repeat-x;
+}
+
+/*
+ * On phones the tree stands behind the hills, faded. Its size follows the gap
+ * between the text and the hills, and its roots always end up at the ridge.
+ */
+@media (width < 48rem) {
+  .tree-backdrop {
+    --size: min(145vw, 247svh - 75vw - 57.5rem);
+    right: -7%;
+    bottom: calc(11.8rem - 0.55 * var(--size));
+    left: 7%;
+    z-index: -10;
+    height: var(--size);
+    opacity: 0.6;
+    pointer-events: none;
   }
 }
 
@@ -49,10 +74,6 @@ body {
   }
 }
 
-.slide-in-left {
-  animation: slide-in-left 0.3s ease-out forwards;
-}
-
 .slide-in-right {
   animation: slide-in-right 0.3s ease-out forwards;
 }
@@ -62,5 +83,6 @@ body {
 }
 
 .sakura-3 {
-  filter: invert(45%) sepia(36%) saturate(2593%) hue-rotate(317deg) brightness(99%) contrast(91%);
+  filter: invert(45%) sepia(36%) saturate(2593%) hue-rotate(317deg)
+    brightness(99%) contrast(91%);
 }

@@ -117,13 +117,13 @@ function Card({ project }: { project: Project }) {
   return (
     <a
       href={project.link}
-      className="group hover:border-sakura-3 focus-visible:border-sakura-3 flex border-2 border-white/10 transition-colors focus-visible:outline-none sm:flex-col"
+      className="group hover:border-sakura-3 focus-visible:border-sakura-3 bg-ink flex border-2 border-white/10 transition-colors focus-visible:outline-none sm:flex-col"
     >
-      <div className="bg-sakura-1 group-hover:bg-sakura-2 flex w-20 shrink-0 items-center justify-center transition-colors sm:h-32 sm:w-auto">
-        <PixelArt name={project.art} />
+      <div className="bg-sakura-1 group-hover:bg-sakura-2 flex w-20 shrink-0 items-center justify-center transition-colors sm:h-28 sm:w-auto">
+        <PixelArt name={project.art} className="h-12 sm:h-16" />
       </div>
       <div className="flex flex-grow flex-col gap-1 p-3 sm:gap-2 sm:p-4">
-        <h3 className="text-lg font-bold max-sm:leading-tight sm:text-xl">
+        <h3 className="font-pixel text-2xl leading-none sm:text-3xl sm:leading-none">
           {project.name}
         </h3>
         <p className="text-sm leading-snug text-white/75 sm:text-base sm:leading-snug">
@@ -148,7 +148,9 @@ function Section({
 }) {
   return (
     <section>
-      <h2 className="mb-3 text-2xl font-bold sm:mb-4">{title}</h2>
+      <h2 className="font-pixel text-sakura-1 mb-3 text-4xl leading-none sm:mb-4 sm:text-5xl sm:leading-none">
+        {title}
+      </h2>
       <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         {projects.map((project) => (
           <Card project={project} key={project.name} />
@@ -160,7 +162,7 @@ function Section({
 
 export default function Works() {
   return (
-    <main className="fade-in m-auto flex max-w-5xl flex-col gap-8 px-6 pt-5 pb-10 sm:gap-10 sm:pt-8 sm:pb-12">
+    <main className="fade-in mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 pt-5 pb-10 sm:gap-10 sm:pt-8 sm:pb-12">
       <Section title="Recent" projects={recent} />
       <Section title="Earlier" projects={earlier} />
     </main>

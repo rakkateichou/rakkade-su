@@ -11,6 +11,7 @@ const config: Config = {
       white: "#ffffff",
       black: "#000000",
       gray: "#242424",
+      ink: "#15121b",
       transparent: "transparent",
       "sakura-1": "#FFDCDC",
       "sakura-2": "#FFA7A6",
@@ -18,6 +19,7 @@ const config: Config = {
       "sakura-4": "#EC275F",
     },
     extend: {
+      fontFamily: { pixel: ["var(--font-jersey)", "monospace"] },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":

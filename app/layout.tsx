@@ -1,11 +1,18 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Jersey_10 } from "next/font/google";
 import Menu from "./_components/menu";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
+});
+
+const jersey = Jersey_10({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jersey",
 });
 
 export const metadata: Metadata = {
@@ -15,6 +22,8 @@ export const metadata: Metadata = {
     "Ruslan Veselov, Computer Science & Data Science graduate in Perth. Android apps, bots and self-hosted media tools.",
 };
 
+export const viewport: Viewport = { themeColor: "#1c1826" };
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -23,14 +32,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.className} max-sm:flex max-sm:min-h-svh max-sm:flex-col`}
+        className={`${inter.className} ${jersey.variable} flex min-h-svh flex-col`}
       >
-        <div className="bg-gray sticky -top-[1px] z-50 pt-3 sm:pt-6">
-          <Menu />
-        </div>
-        <div className="m-auto w-full max-sm:flex max-sm:flex-grow max-sm:flex-col">
-          {children}
-        </div>
+        <div className="sky fixed inset-x-0 top-0 -z-10 h-lvh" />
+        <Menu />
+        <div className="flex w-full flex-grow flex-col">{children}</div>
       </body>
     </html>
   );

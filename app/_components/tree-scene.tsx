@@ -2,14 +2,26 @@
 
 import {
   BakeShadows,
-  Float,
   OrbitControls,
+  PerformanceMonitor,
   PerspectiveCamera,
   useGLTF,
 } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Suspense, useEffect, useMemo, useRef } from "react";
-import type { DirectionalLight, Mesh, MeshStandardMaterial } from "three";
+import {
+  type ReactNode,
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import type {
+  DirectionalLight,
+  Group,
+  Mesh,
+  MeshStandardMaterial,
+} from "three";
 import Fireflies from "./fireflies";
 
 // Imported as an asset so it gets a hashed URL that browsers can cache forever.
@@ -81,14 +93,45 @@ function Sun() {
   );
 }
 
+/**
+ * Rocks the island gently. It holds still at first, in the same pose as the
+ * still image, so the swap between the two can't be seen.
+ */
+function Sway({ children }: { children: ReactNode }) {
+  const group = useRef<Group>(null);
+  const time = useRef(-0.6);
+
+  useFrame((_, delta) => {
+    time.current += delta;
+    const t = Math.max(time.current, 0);
+    group.current?.rotation.set(
+      Math.sin(t * 0.6) * 0.06,
+      Math.sin(t * 0.45) * 0.08,
+      Math.sin(t * 0.5) * 0.03,
+    );
+  });
+
+  return <group ref={group}>{children}</group>;
+}
+
 export default function TreeScene({ onReady }: { onReady: () => void }) {
+  const [sharpness, setSharpness] = useState(2);
+
   return (
-    <Canvas dpr={[1, 2]} shadows>
-      <hemisphereLight args={["#cbc6ff", "#6b4350", 1.6]} />
-      <PerspectiveCamera makeDefault position={[-25, 35, 60]} />
-      <OrbitControls enablePan={false} minDistance={67} maxDistance={67} />
-      <Float rotationIntensity={0.6} speed={3}>
-        <Suspense fallback={null}>
+    // A finger can still scroll the page up and down from the tree.
+    <Canvas
+      dpr={[1, sharpness]}
+      shadows
+      className="cursor-grab touch-pan-y! active:cursor-grabbing"
+    >
+      <PerformanceMonitor onDecline={() => setSharpness(1)} />
+      {/* The sky above and the glow of the horizon below. */}
+      <hemisphereLight args={["#cbc6ff", "#a34e62", 1.6]} />
+      {/* Aimed a little above the middle, which leaves room over the canopy. */}
+      <PerspectiveCamera makeDefault position={[-22.7, 32.8, 54.5]} />
+      <OrbitControls target={[0, 1, 0]} enablePan={false} enableZoom={false} />
+      <Suspense fallback={null}>
+        <Sway>
           <Sun />
           {/* The fireflies' glow on the trunk. */}
           <pointLight
@@ -99,9 +142,9 @@ export default function TreeScene({ onReady }: { onReady: () => void }) {
           />
           <Sakura onReady={onReady} />
           <BakeShadows />
-        </Suspense>
-      </Float>
-      <Fireflies />
+        </Sway>
+      </Suspense>
+      <Fireflies count={18} />
     </Canvas>
   );
 }

@@ -147,12 +147,97 @@ kkk..........`,
 ..ggggggggg..
 ...sssssss...
 .....sss.....`,
+  mail: `
+kkkkkkkkkkkkk
+kkwwwwwwwwwkk
+kwkwwwwwwwkwk
+kwwkwwwwwkwwk
+kwwwkwrwkwwwk
+kwwwwkrkwwwwk
+kwwwwwkwwwwwk
+kwwwwwwwwwwwk
+kkkkkkkkkkkkk`,
+  telegram: `
+...........kk
+.........kkwk
+.......kkwwwk
+.....kkwwwkwk
+...kkwwwwkwwk
+.kkwwwwkkwwk.
+kwwwwwkwwwwk.
+.kkwwkpwwwwk.
+...kkpkkwwk..
+....kpk.kkk..
+....kk.......`,
+  linkedin: `
+kkkkkkkkkkk
+kkwwkkkkkkk
+kkwwkkkkkkk
+kkkkkkkkkkk
+kkwwkwwwwkk
+kkwwkwwkwwk
+kkwwkwwkwwk
+kkwwkwwkwwk
+kkwwkwwkwwk
+kkkkkkkkkkk`,
+  github: `
+.kk.......kk.
+.kkkkkkkkkkk.
+.kkkkkkkkkkk.
+kkkwwwwwwwkkk
+kkwwwwwwwwwkk
+kkwwkwwwkwwkk
+kkwwkwwwkwwkk
+.kkwwwwwwwkk.
+..kkkkkkkkk..
+.k..kkkkk....
+..kkkkkkk....
+....kkkkk....`,
+  window: `
+lllllllllllll
+lrlwlwlllllll
+lllllllllllll
+l...........l
+l..w.....w..l
+l.w..p.p..w.l
+l..w.....w..l
+l...........l
+lllllllllllll`,
+  chart: `
+..........pp.
+..........pp.
+......ll..pp.
+......ll..pp.
+......ll..pp.
+..ww..ll..pp.
+..ww..ll..pp.
+..ww..ll..pp.
+.............
+wwwwwwwwwwwww`,
+  phone: `
+wwwwwwwww
+w.......w
+w.......w
+w.pp.pp.w
+w.ppppp.w
+w..ppp..w
+w...p...w
+w.......w
+wwwwwwwww
+wwww.wwww
+wwwwwwwww`,
 };
 
 export type ArtName = keyof typeof art;
 
 /** Draws the picture as inline SVG, so there is no image to download. */
-export default function PixelArt({ name }: { name: ArtName }) {
+export default function PixelArt({
+  name,
+  className,
+}: {
+  name: ArtName;
+  className: string;
+}) {
   const rows = art[name].trim().split("\n");
   const width = Math.max(...rows.map((row) => row.length));
   const paths: Record<string, string> = {};
@@ -169,7 +254,7 @@ export default function PixelArt({ name }: { name: ArtName }) {
     <svg
       viewBox={`0 0 ${width} ${rows.length}`}
       shapeRendering="crispEdges"
-      className="h-12 w-auto transition-transform duration-200 group-hover:-translate-y-1 sm:h-20"
+      className={`w-auto transition-transform duration-200 group-hover:-translate-y-1 ${className}`}
       aria-hidden="true"
     >
       {Object.entries(paths).map(([color, d]) => (
