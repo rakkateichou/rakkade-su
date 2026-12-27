@@ -28,8 +28,8 @@ export type Scene = {
 
 const upTheTunnel: Step = {
   path: ["pc", "router", "wireguard"],
-  text: "The router at home sends everything through a WireGuard tunnel to a server in Australia.",
-  rule: "default dev wgclient1",
+  text: "The router at home has no exception for it, so it goes through a WireGuard tunnel to a server in Australia.",
+  rule: "ip rule: fwmark 0x1000 lookup 1001",
 };
 
 const intoSingBox: Array<Step> = [
@@ -81,7 +81,7 @@ const downTheTunnel: Step = {
 
 export const scenes: Array<Scene> = [
   {
-    name: "Open a site",
+    name: "Go online",
     label: "Which way out",
     options: [
       {
@@ -98,6 +98,21 @@ export const scenes: Array<Scene> = [
       { name: "Through Singapore", steps: through("singapore", "Singapore") },
       { name: "Through the USA", steps: through("usa", "the USA") },
       { name: "Through Russia", steps: through("russia", "Russia") },
+      {
+        name: "A game",
+        steps: [
+          {
+            path: ["pc", "router"],
+            text: "The router at home keeps a list of exceptions, such as games, where a detour only adds delay.",
+            rule: "--match-set exceptions dst",
+          },
+          {
+            path: ["router", "internet"],
+            text: "This one is on it, so it gets a different mark and goes straight out through the home connection.",
+            rule: "ip rule: fwmark 0x8000 lookup main",
+          },
+        ],
+      },
     ],
   },
   {
@@ -249,6 +264,16 @@ export const wideLayout: Layout = {
   },
   lines: [
     {
+      from: "router",
+      to: "internet",
+      points: [
+        [150, 190],
+        [150, 10],
+        [757, 10],
+        [757, 50],
+      ],
+    },
+    {
       from: "pc",
       to: "router",
       points: [
@@ -389,159 +414,169 @@ export const wideLayout: Layout = {
 };
 
 export const tallLayout: Layout = {
-  width: 340,
+  width: 350,
   height: 610,
-  server: { x: 170, y: 281, w: 328, h: 266 },
+  server: { x: 180, y: 281, w: 328, h: 266 },
   boxes: {
-    pc: tall(170, 27),
-    router: tall(170, 106),
-    phone: tall(290, 27, 90),
-    wireguard: tall(170, 208),
-    pihole: tall(62, 208),
-    iptables: tall(170, 288),
-    singbox: tall(62, 376),
-    eth0: tall(278, 376),
-    singapore: tall(47, 490, 82),
-    usa: tall(133, 490, 82),
-    russia: tall(219, 490, 82),
-    internet: tall(170, 583, 328),
+    pc: tall(180, 27),
+    router: tall(180, 106),
+    phone: tall(300, 27, 90),
+    wireguard: tall(180, 208),
+    pihole: tall(72, 208),
+    iptables: tall(180, 288),
+    singbox: tall(72, 376),
+    eth0: tall(288, 376),
+    singapore: tall(57, 490, 82),
+    usa: tall(143, 490, 82),
+    russia: tall(229, 490, 82),
+    internet: tall(180, 583, 328),
   },
   lines: [
+    {
+      from: "router",
+      to: "internet",
+      points: [
+        [180, 106],
+        [4, 106],
+        [4, 583],
+        [180, 583],
+      ],
+    },
     {
       from: "pc",
       to: "router",
       points: [
-        [170, 27],
-        [170, 106],
+        [180, 27],
+        [180, 106],
       ],
     },
     {
       from: "router",
       to: "wireguard",
       points: [
-        [170, 106],
-        [170, 208],
+        [180, 106],
+        [180, 208],
       ],
     },
     {
       from: "phone",
       to: "wireguard",
       points: [
-        [290, 27],
-        [290, 208],
-        [170, 208],
+        [300, 27],
+        [300, 208],
+        [180, 208],
       ],
     },
     {
       from: "wireguard",
       to: "pihole",
       points: [
-        [170, 208],
-        [62, 208],
+        [180, 208],
+        [72, 208],
       ],
     },
     {
       from: "wireguard",
       to: "iptables",
       points: [
-        [170, 208],
-        [170, 288],
+        [180, 208],
+        [180, 288],
       ],
     },
     {
       from: "pihole",
       to: "singbox",
       points: [
-        [62, 208],
-        [62, 376],
+        [72, 208],
+        [72, 376],
       ],
     },
     {
       from: "iptables",
       to: "singbox",
       points: [
-        [170, 288],
-        [170, 364],
-        [62, 364],
+        [180, 288],
+        [180, 364],
+        [72, 364],
       ],
     },
     {
       from: "iptables",
       to: "eth0",
       points: [
-        [170, 288],
-        [170, 364],
-        [278, 364],
+        [180, 288],
+        [180, 364],
+        [288, 364],
       ],
     },
     {
       from: "singbox",
       to: "eth0",
       points: [
-        [62, 388],
-        [278, 388],
+        [72, 388],
+        [288, 388],
       ],
     },
     {
       from: "singbox",
       to: "singapore",
       points: [
-        [62, 376],
-        [62, 440],
-        [47, 440],
-        [47, 490],
+        [72, 376],
+        [72, 440],
+        [57, 440],
+        [57, 490],
       ],
     },
     {
       from: "singbox",
       to: "usa",
       points: [
-        [62, 376],
-        [62, 440],
-        [133, 440],
-        [133, 490],
+        [72, 376],
+        [72, 440],
+        [143, 440],
+        [143, 490],
       ],
     },
     {
       from: "singbox",
       to: "russia",
       points: [
-        [62, 376],
-        [62, 440],
-        [219, 440],
-        [219, 490],
+        [72, 376],
+        [72, 440],
+        [229, 440],
+        [229, 490],
       ],
     },
     {
       from: "singapore",
       to: "internet",
       points: [
-        [47, 490],
-        [47, 583],
+        [57, 490],
+        [57, 583],
       ],
     },
     {
       from: "usa",
       to: "internet",
       points: [
-        [133, 490],
-        [133, 583],
+        [143, 490],
+        [143, 583],
       ],
     },
     {
       from: "russia",
       to: "internet",
       points: [
-        [219, 490],
-        [219, 583],
+        [229, 490],
+        [229, 583],
       ],
     },
     {
       from: "eth0",
       to: "internet",
       points: [
-        [300, 376],
-        [300, 583],
+        [310, 376],
+        [310, 583],
       ],
     },
   ],

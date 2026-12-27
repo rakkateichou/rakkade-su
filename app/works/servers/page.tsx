@@ -13,7 +13,7 @@ export default function Servers() {
   return (
     <Article
       title="Server setup"
-      lede="Everything my devices do online goes through a server of mine first. It blocks adverts, sends some sites out through other countries, and lets connections from outside reach my PC at home."
+      lede="Almost everything my devices do online goes through a server of mine first. It blocks adverts, sends some sites out through other countries, and lets connections from outside reach my PC at home."
       made="WireGuard, Pi-hole, sing-box, iptables and Docker. 2026."
       stats={[
         { value: "4", label: "countries a connection can leave from" },
@@ -35,15 +35,19 @@ export default function Servers() {
       </Figure>
       <Notes title="Why there's a mark">
         <p>
-          My PC sends everything into the tunnel, and the server hands all of
-          that to sing-box. That&apos;s right for connections the PC starts. But
-          when someone connects from outside, the answers would go to sing-box
-          as well, and it knows nothing about them.
+          Whatever comes up the tunnel from home, the server hands to sing-box.
+          That&apos;s right for connections the PC starts. But when someone
+          connects from outside, the answers would go to sing-box as well, and
+          it knows nothing about them.
         </p>
         <p>
           So a connection from outside gets a number, 0x99, the moment it
           arrives. Linux keeps it with the connection and puts it back on every
           answer, and the first rule sends those out the way they came in.
+        </p>
+        <p>
+          The router at home does the same with marks of its own. One stands for
+          the tunnel, the other for the exceptions that skip it.
         </p>
       </Notes>
       <Notes title="Keeping it running">
@@ -59,6 +63,10 @@ export default function Servers() {
           <li>
             I edit the lists on a page I added to MetaCubeXD, a dashboard for
             sing-box. It can also switch a whole country off.
+          </li>
+          <li>
+            If the tunnel from home goes down, the router stops the traffic
+            instead of letting it out another way. Only the exceptions carry on.
           </li>
           <li>
             The tunnels to other countries accept only my own servers, and lead
