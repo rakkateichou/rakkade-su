@@ -36,6 +36,12 @@ const moving = (step: Step) => (step.path.length - 1) * crossing;
 const startOf = (steps: Array<Step>, index: number) =>
   steps.slice(0, index).reduce((sum, step) => sum + moving(step) + reading, 0);
 
+const stroke = { fill: "none", strokeWidth: 2 };
+
+/** Many lines share a stretch. As one shape, it isn't painted twice there. */
+const draw = (lines: Layout["lines"]) =>
+  lines.map(({ points }) => `M${points.join("L")}`).join("");
+
 function Map({
   layout,
   steps,
@@ -53,6 +59,17 @@ function Map({
   const spot = along(layout, step.path, share);
   const reached = step.path[Math.round(share * (step.path.length - 1))];
   const { server } = layout;
+  const on = (part: Array<Step>) =>
+    layout.lines.filter((line) =>
+      part.some(({ path }) => connects(path, line)),
+    );
+  const now = on([step]);
+  const done = on(steps.slice(0, current)).filter(
+    (line) => !now.includes(line),
+  );
+  const ahead = on(steps.slice(current + 1)).filter(
+    (line) => !now.includes(line) && !done.includes(line),
+  );
 
   return (
     <svg
@@ -74,30 +91,20 @@ function Map({
       >
         Server in Australia
       </text>
-      {layout.lines.map((line) => {
-        const done = steps
-          .slice(0, current)
-          .some(({ path }) => connects(path, line));
-        const now = connects(step.path, line);
-        const later = steps.some(({ path }) => connects(path, line));
-
-        return (
-          <polyline
-            key={`${line.from} ${line.to}`}
-            points={line.points.join(" ")}
-            fill="none"
-            strokeWidth={now ? 4 : 2}
-            strokeDasharray={later && !now && !done ? "4 4" : undefined}
-            className={
-              now || done
-                ? "stroke-sakura-3"
-                : later
-                  ? "stroke-sakura-2"
-                  : "stroke-white/15"
-            }
-          />
-        );
-      })}
+      <path d={draw(layout.lines)} className="stroke-white/15" {...stroke} />
+      <path
+        d={draw(ahead)}
+        strokeDasharray="4 4"
+        className="stroke-sakura-2"
+        {...stroke}
+      />
+      <path d={draw(done)} className="stroke-sakura-3" {...stroke} />
+      <path
+        d={draw(now)}
+        className="stroke-sakura-3"
+        {...stroke}
+        strokeWidth="4"
+      />
       <rect
         x={spot.x - 6}
         y={spot.y - 6}
