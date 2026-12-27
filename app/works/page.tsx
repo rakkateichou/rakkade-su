@@ -33,6 +33,14 @@ const recent: Array<Project> = [
     link: "/works/balatro-brain",
   },
   {
+    name: "Server setup",
+    description:
+      "A small network of my own servers that blocks adverts and picks a way out for every connection.",
+    tags: ["Networking", "Linux", "Docker"],
+    art: "servers",
+    link: "/works/servers",
+  },
+  {
     name: "JellyWatchParty",
     description:
       "Watch parties for Jellyfin. My fork adds account-free invites, docked chat and shared cursors.",

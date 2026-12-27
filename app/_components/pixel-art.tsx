@@ -291,6 +291,19 @@ kwkwkwkwkrrrk
 kwwkkkwwkkkkk
 kwwwwwwwk....
 kkkkkkkkk....`,
+  servers: `
+kkkkkkkkkkkkk
+kwwwwwwwwpwrk
+kwwwwwwwwwwwk
+kkkkkkkkkkkkk
+kwwwwwwwwpwrk
+kwwwwwwwwwwwk
+kkkkkkkkkkkkk
+......k......
+......k......
+kkk.kkkkk.kkk
+krkkklllkkkrk
+kkk.kkkkk.kkk`,
   spade: `
 ...k...
 ..kkk..
