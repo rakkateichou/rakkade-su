@@ -123,7 +123,6 @@ export const scenes: Array<Scene> = [
         name: "A site",
         steps: [
           {
-            ...upTheTunnel,
             path: ["pc", "router", "wireguard", "pihole"],
             text: "Before anything opens, its name needs an address. Pi-hole gets the question first.",
             rule: "nameserver pi-hole",
@@ -167,15 +166,24 @@ export const scenes: Array<Scene> = [
         name: "Something of mine",
         steps: [
           {
-            ...upTheTunnel,
-            path: ["pc", "router", "wireguard", "pihole"],
-            text: "My own services have short names that only work on this network.",
-            rule: "nameserver pi-hole",
+            path: ["phone", "wireguard", "pihole"],
+            text: "My own services have short names that only work on this network. The phone asks for one.",
+            rule: "DNS = pi-hole",
           },
           {
-            path: ["pihole", "wireguard", "router", "pc"],
-            text: "Pi-hole knows them by heart, so the question never leaves the server.",
+            path: ["pihole", "wireguard", "phone"],
+            text: "Pi-hole knows them by heart, so the question goes no further.",
             rule: "local DNS record",
+          },
+          {
+            path: ["phone", "wireguard", "router", "pc"],
+            text: "This one runs on the PC at home. The server passes the phone from its own tunnel into the one that leads there.",
+            rule: "ip route: home dev wg0",
+          },
+          {
+            path: ["pc", "router", "wireguard", "phone"],
+            text: "The answer reaches the phone the same way, without ever leaving the tunnels.",
+            rule: "ip rule: to phone lookup 1001",
           },
         ],
       },
