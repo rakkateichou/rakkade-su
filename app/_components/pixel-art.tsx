@@ -279,6 +279,50 @@ w.......w
 wwwwwwwww
 wwww.wwww
 wwwwwwwww`,
+  pair: `
+....kkkkkkkkk
+....krrrrrrrk
+kkkkkkkkkrrrk
+kwwwwwwwkrrrk
+kwwwkwwwkrrrk
+kwwkkkwwkrrrk
+kwkkkkkwkrrrk
+kwkwkwkwkrrrk
+kwwkkkwwkkkkk
+kwwwwwwwk....
+kkkkkkkkk....`,
+  spade: `
+...k...
+..kkk..
+.kkkkk.
+kkkkkkk
+kkkkkkk
+.k.k.k.
+..kkk..`,
+  heartSuit: `
+.rr.rr.
+rrrrrrr
+rrrrrrr
+rrrrrrr
+.rrrrr.
+..rrr..
+...r...`,
+  club: `
+..kkk..
+..kkk..
+kkkkkkk
+kkkkkkk
+kk.k.kk
+...k...
+..kkk..`,
+  diamond: `
+...r...
+..rrr..
+.rrrrr.
+rrrrrrr
+.rrrrr.
+..rrr..
+...r...`,
 };
 
 export type ArtName = keyof typeof art;

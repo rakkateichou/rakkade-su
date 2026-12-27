@@ -25,6 +25,14 @@ const recent: Array<Project> = [
     link: "/works/qore-systems",
   },
   {
+    name: "Balatro brain",
+    description:
+      "A tiny neural network that taught itself to play Balatro, and a mod that shows its best move in the game.",
+    tags: ["C++", "Reinforcement learning"],
+    art: "pair",
+    link: "/works/balatro-brain",
+  },
+  {
     name: "JellyWatchParty",
     description:
       "Watch parties for Jellyfin. My fork adds account-free invites, docked chat and shared cursors.",
@@ -198,7 +206,7 @@ function Section({
 export default function Works() {
   return (
     <main className="fade-in mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 pt-5 pb-10 sm:gap-10 sm:pt-8 sm:pb-12">
-      <Section title="Recent" projects={recent} />
+      <Section title="Recent" projects={recent} columns="lg:grid-cols-4" />
       <Section
         title="Data science"
         projects={dataScience}
