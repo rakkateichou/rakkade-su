@@ -22,9 +22,9 @@ export default function BalatroBrain() {
         { label: "Balatro", href: "https://www.playbalatro.com" },
       ]}
       stats={[
-        { value: "1 MB", label: "is all the network weighs" },
+        { value: "5.5 MB", label: "is all the two networks weigh" },
         { value: "134", label: "of 148 runs won, up to Black Stake" },
-        { value: "0", label: "of 24 won with Black Deck on Gold Stake" },
+        { value: "77", label: "of 216 won on Gold Stake, the hardest, with Red Deck" },
       ]}
     >
       <Figure
@@ -46,17 +46,30 @@ export default function BalatroBrain() {
           card.
         </p>
         <p>
-          The 148 runs were played in the real game, not in my engine. They also
-          helped me choose between two versions of the network, so the result is
-          a little flattering.
+          The runs counted here were played in the real game, not in my engine.
+          They also helped me choose between versions of the networks, so the
+          results are a little flattering.
+        </p>
+      </Notes>
+      <Notes title="Winning on Gold Stake">
+        <p>
+          On the hardest difficulty the first network won 50 of 216 runs with
+          the Red Deck. So Gold Stake got a network of its own, which started as
+          a copy of the first and then practised nothing else. From the same 216
+          starts it won 77. With the Black Deck, which has one hand less, it
+          went from 21 to 33 of 240.
+        </p>
+        <p>
+          What helped was letting it think about its hands while it practised,
+          and learning in small steps.
         </p>
       </Notes>
       <Notes title="More training made it worse">
         <p>
-          A version that trained two and a half hours longer won more often in
-          my engine. In the real game it won 118 of the same 148 runs, and the
-          older one won 134. Somewhere the two games still differ, so I kept the
-          older one.
+          Longer isn&apos;t always better. A version of the first network that
+          trained two and a half hours longer won more often in my engine. In
+          the real game it won 118 of the same 148 runs, and the older one won
+          134. Somewhere the two games still differ, so I kept the older one.
         </p>
       </Notes>
       <Notes title="Try it">
